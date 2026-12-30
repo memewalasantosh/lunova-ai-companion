@@ -65,6 +65,15 @@ export default async function handler(req, res) {
     if (!authResponse.ok) return send(res, 401, { error: "Your session has expired. Please log in again." });
     const user = await authResponse.json();
 
+    const profiles = await supabase(
+      "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
+      "&select=adult_self_attested&limit=1",
+      token
+    );
+    if (!profiles?.[0]?.adult_self_attested) {
+      return send(res, 403, { error: "Please confirm that you are 18 or older before chatting." });
+    }
+
     const conversations = await supabase(
       "/rest/v1/conversations?id=eq." + encodeURIComponent(conversationId) +
       "&user_id=eq." + encodeURIComponent(user.id) +
