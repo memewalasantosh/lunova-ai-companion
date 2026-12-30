@@ -1,6 +1,6 @@
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://juxqnucsjnzeetywekmk.supabase.co";
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_KEY || "sb_publishable_6ulW6DrKwtS6pgw7tYmjEA_Ro9winxN";
-const GEMINI_MODEL = "gemini-2.5-flash-lite";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 function send(res, status, body) {
   res.statusCode = status;
